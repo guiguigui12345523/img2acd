@@ -25,6 +25,11 @@
 
 ---
 
+## 先看操作方法
+
+按"我要干什么"组织的操作步骤在 [操作方法.md](./操作方法.md)：PDF 还原 / 图片识别 / 插图框 / 查规范，
+每种都写了「点哪个按钮、文件落在哪、出问题怎么办」。
+
 ## 快速开始
 
 双击 **`启动.bat`**（自动找 Python、缺依赖会装、先跑一遍自检），然后：
@@ -280,6 +285,8 @@ python -m img2acd.cli all samples --hint "支座三视图"
 python -m img2acd.cli pdf 图纸.pdf --dwg                 :: 默认按 1:4（1pt=1.4111mm）
 python -m img2acd.cli pdf 图纸.pdf --scale 0.3771 --dwg   :: 比例不对时显式给
 python -m img2acd.cli pdf 图纸.pdf --probe               :: 打印最长标注线，辅助反推比例
+
+:: 产物统一落在 out\还原\（不是 PDF 所在目录）；--dwg 才会出 DWG
 ```
 
 - 按 PDF 描边颜色分图层：黑→轮廓线、蓝→标注、绿→中心线。

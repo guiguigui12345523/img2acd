@@ -43,6 +43,7 @@ python -m img2acd.cli frame --sheet A4 --dwg
 python -m img2acd.cli pdf "C:\Users\Lenovo\Downloads\零件图-支座.pdf" --probe --dwg
 ```
 期望：`实体 1689`、`图幅 1107.8×759.8mm`、`1pt=1.4111mm`；`--probe` 打印 `316.1 316.1 316.1 232.0 …`。
+产物位置：`out\还原\零件图-支座.dxf` 与 `.dwg`（**不再写回 PDF 所在目录**，这是验收反馈后改的）。
 
 ## 三、主链路（需要模型，1~3 分钟）
 
