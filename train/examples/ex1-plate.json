@@ -1,0 +1,176 @@
+{
+  "version": 1,
+  "title": "平板",
+  "category": "机械零件图",
+  "summary": "",
+  "layers": [
+    {
+      "name": "CENTER",
+      "color": 1
+    },
+    {
+      "name": "OUTLINE",
+      "color": 5
+    },
+    {
+      "name": "DIM",
+      "color": 2
+    },
+    {
+      "name": "TEXT",
+      "color": 3
+    }
+  ],
+  "steps": [
+    {
+      "op": "line",
+      "layer": "CENTER",
+      "points": [
+        [
+          317.786513004059,
+          500.0
+        ],
+        [
+          682.2134869959411,
+          500.0
+        ]
+      ],
+      "end": 90.0,
+      "closed": false,
+      "height": 5.0,
+      "kind": "linear",
+      "id": 1
+    },
+    {
+      "op": "line",
+      "layer": "CENTER",
+      "points": [
+        [
+          500.00000000000006,
+          354.30334904015365
+        ],
+        [
+          500.00000000000006,
+          645.6966509598464
+        ]
+      ],
+      "end": 90.0,
+      "closed": false,
+      "height": 5.0,
+      "kind": "linear",
+      "id": 2
+    },
+    {
+      "op": "rect",
+      "layer": "OUTLINE",
+      "end": 90.0,
+      "closed": false,
+      "corner": [
+        347.786513004059,
+        384.30334904015365
+      ],
+      "corner2": [
+        652.2134869959411,
+        615.6966509598464
+      ],
+      "height": 5.0,
+      "kind": "linear",
+      "id": 3
+    },
+    {
+      "op": "circle",
+      "layer": "OUTLINE",
+      "center": [
+        433.026065721786,
+        500.0
+      ],
+      "radius": 43.52657095303102,
+      "end": 90.0,
+      "closed": false,
+      "height": 5.0,
+      "kind": "linear",
+      "id": 4
+    },
+    {
+      "op": "circle",
+      "layer": "OUTLINE",
+      "center": [
+        566.9739342782141,
+        500.0
+      ],
+      "radius": 43.52657095303102,
+      "end": 90.0,
+      "closed": false,
+      "height": 5.0,
+      "kind": "linear",
+      "id": 5
+    },
+    {
+      "op": "dim",
+      "layer": "DIM",
+      "end": 90.0,
+      "closed": false,
+      "at": [
+        302.786513004059,
+        384.30334904015365
+      ],
+      "height": 5.0,
+      "p1": [
+        347.786513004059,
+        384.30334904015365
+      ],
+      "p2": [
+        347.786513004059,
+        615.6966509598464
+      ],
+      "kind": "linear",
+      "id": 6
+    },
+    {
+      "op": "dim",
+      "layer": "DIM",
+      "end": 90.0,
+      "closed": false,
+      "at": [
+        652.2134869959411,
+        660.6966509598464
+      ],
+      "height": 5.0,
+      "p1": [
+        347.786513004059,
+        615.6966509598464
+      ],
+      "p2": [
+        652.2134869959411,
+        615.6966509598464
+      ],
+      "kind": "linear",
+      "id": 7
+    },
+    {
+      "op": "text",
+      "layer": "TEXT",
+      "end": 90.0,
+      "closed": false,
+      "text": "平板",
+      "at": [
+        347.786513004059,
+        695.6966509598464
+      ],
+      "height": 26,
+      "kind": "linear",
+      "id": 8
+    }
+  ],
+  "notes": [],
+  "meta": {
+    "render": {
+      "w": 1330,
+      "h": 900,
+      "dx": 70,
+      "dy": 70,
+      "k": 0.7
+    },
+    "family": "plate"
+  }
+}

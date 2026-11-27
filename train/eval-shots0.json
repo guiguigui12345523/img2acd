@@ -1,0 +1,61 @@
+{
+  "shots": 0,
+  "rows": [
+    {
+      "png": "001-plate.png",
+      "ok": true,
+      "hit": 0,
+      "pred": 5,
+      "gt": 5,
+      "finish": "stop",
+      "gt_total": 8
+    },
+    {
+      "png": "002-flange.png",
+      "ok": true,
+      "hit": 1,
+      "pred": 7,
+      "gt": 8,
+      "finish": "stop",
+      "gt_total": 9
+    },
+    {
+      "png": "003-bracket.png",
+      "ok": true,
+      "hit": 0,
+      "pred": 5,
+      "gt": 6,
+      "finish": "stop",
+      "gt_total": 8
+    },
+    {
+      "png": "004-plate.png",
+      "ok": true,
+      "hit": 0,
+      "pred": 3,
+      "gt": 3,
+      "finish": "stop",
+      "gt_total": 6
+    },
+    {
+      "png": "005-flange.png",
+      "ok": true,
+      "hit": 0,
+      "pred": 10,
+      "gt": 12,
+      "finish": "stop",
+      "gt_total": 13
+    },
+    {
+      "png": "006-bracket.png",
+      "ok": true,
+      "hit": 0,
+      "pred": 5,
+      "gt": 6,
+      "finish": "stop",
+      "gt_total": 8
+    }
+  ],
+  "precision": 0.02857142857142857,
+  "recall": 0.025
+}

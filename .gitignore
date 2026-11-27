@@ -1,0 +1,27 @@
+﻿# 运行产物
+out/
+dist/
+
+# 本机配置（含模型绝对路径，不该进仓库）
+config.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 微调实验的权重与数据（体积大，跟日常出图无关）
+train/dataset/
+train/data/
+train/adapter/
+train/adapter_smoke/
+
+# 临时脚本
+_t/
+
+# CAD 产物
+*.dwg
+*.dwt
+*.scr
+*.bak

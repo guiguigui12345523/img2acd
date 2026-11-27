@@ -1,0 +1,173 @@
+{
+  "version": 1,
+  "title": "法兰盘",
+  "category": "机械零件图",
+  "summary": "",
+  "layers": [
+    {
+      "name": "CENTER",
+      "color": 1
+    },
+    {
+      "name": "OUTLINE",
+      "color": 5
+    },
+    {
+      "name": "HIDDEN",
+      "color": 4
+    },
+    {
+      "name": "TEXT",
+      "color": 3
+    }
+  ],
+  "steps": [
+    {
+      "op": "line",
+      "layer": "CENTER",
+      "points": [
+        [
+          225.28465914209465,
+          480.0
+        ],
+        [
+          774.7153408579054,
+          480.0
+        ]
+      ],
+      "end": 90.0,
+      "closed": false,
+      "height": 5.0,
+      "kind": "linear",
+      "id": 1
+    },
+    {
+      "op": "line",
+      "layer": "CENTER",
+      "points": [
+        [
+          500.0,
+          205.28465914209465
+        ],
+        [
+          500.0,
+          754.7153408579054
+        ]
+      ],
+      "end": 90.0,
+      "closed": false,
+      "height": 5.0,
+      "kind": "linear",
+      "id": 2
+    },
+    {
+      "op": "circle",
+      "layer": "OUTLINE",
+      "center": [
+        500.0,
+        480.0
+      ],
+      "radius": 214.71534085790535,
+      "end": 90.0,
+      "closed": false,
+      "height": 5.0,
+      "kind": "linear",
+      "id": 3
+    },
+    {
+      "op": "circle",
+      "layer": "OUTLINE",
+      "center": [
+        500.0,
+        480.0
+      ],
+      "radius": 87.33804788022593,
+      "end": 90.0,
+      "closed": false,
+      "height": 5.0,
+      "kind": "linear",
+      "id": 4
+    },
+    {
+      "op": "circle",
+      "layer": "HIDDEN",
+      "center": [
+        670.1034564903694,
+        472.96291690569194
+      ],
+      "radius": 13.03788566846813,
+      "end": 90.0,
+      "closed": false,
+      "height": 5.0,
+      "kind": "linear",
+      "id": 5
+    },
+    {
+      "op": "circle",
+      "layer": "HIDDEN",
+      "center": [
+        505.75813418580583,
+        650.1515510923878
+      ],
+      "radius": 13.03788566846813,
+      "end": 90.0,
+      "closed": false,
+      "height": 5.0,
+      "kind": "linear",
+      "id": 6
+    },
+    {
+      "op": "circle",
+      "layer": "HIDDEN",
+      "center": [
+        329.93575150170375,
+        487.92829307965536
+      ],
+      "radius": 13.03788566846813,
+      "end": 90.0,
+      "closed": false,
+      "height": 5.0,
+      "kind": "linear",
+      "id": 7
+    },
+    {
+      "op": "circle",
+      "layer": "HIDDEN",
+      "center": [
+        507.10264422345523,
+        309.89926839227826
+      ],
+      "radius": 13.03788566846813,
+      "end": 90.0,
+      "closed": false,
+      "height": 5.0,
+      "kind": "linear",
+      "id": 8
+    },
+    {
+      "op": "text",
+      "layer": "TEXT",
+      "end": 90.0,
+      "closed": false,
+      "text": "法兰盘",
+      "at": [
+        340.0,
+        774.7153408579054
+      ],
+      "height": 26,
+      "kind": "linear",
+      "id": 9
+    }
+  ],
+  "notes": [],
+  "meta": {
+    "render": {
+      "w": 1330,
+      "h": 900,
+      "dx": 70,
+      "dy": 70,
+      "k": 0.7
+    },
+    "family": "flange"
+  }
+}

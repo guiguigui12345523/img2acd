@@ -1,0 +1,23 @@
+接手一个本地项目的微调收尾，请在云电脑里完成，不要在本机跑（本机 RTX 5060 只有 8G 显存，之前跑崩过一次）。
+
+【项目】img2acd：图片 → AutoCAD 操作步骤 → 自动出 DWG。代码已能跑通，界面/CLI/AutoCAD 通道都正常，卡住的是视觉模型微调那条线。附件是本项目压缩包（不含模型权重）。
+
+【当前状态】见 train/STATE.md：
+- 已装 torch 2.11.0+cu128（CUDA 可用）、transformers 5.24.1、peft 0.22.0、accelerate 1.16.0、bitsandbytes 0.50.2
+- Qwen3-VL-4B-Instruct 已下好（本机 D:\models\ms\Qwen3-VL-4B-Instruct，包内没有）
+- 数据工厂已生成 120 份到 train/dataset
+- 冒烟训练跑到 checkpoint-15 被中断，train/adapter/checkpoint-15 缺 trainer_state.json，不能续训，需要重跑
+- 基线：Qwen3-VL-8B 零样本 结构吻合 92.7% / 几何命中 0%/0%；像素矢量化 14.7%/42.5%
+
+【请按 STATE.md 的第 1→4 步做】
+1. 冒烟：python train/qlora.py --model <模型目录> --samples 4 --epochs 1 --accum 1 --out train/adapter_smoke
+   判据：15 分钟内必须打出 loss 行；超时就降规格（--max-pixels 384*28*28 或 --samples 2）。
+2. 全量：python train/qlora.py --model <模型目录> --data train/dataset --epochs 2 --out train/adapter（预计 40~90 分钟）。
+3. 评测：python train/eval_hf.py --model <模型目录> --limit 6（基座），再加 --adapter train/adapter --tag hf-lora（适配器）。
+   主指标是几何命中率（基线 0%），辅指标结构吻合度不能低于 90%。
+4. 结论写进 train/RESULTS.md，并回答：本地 8G 训 4B 这条路值不值得继续，还是转云上 8B。
+
+【环境备注】
+- 权重不在包里，需要从 ModelScope 拉 Qwen3-VL-4B-Instruct（ModelScope 直链约 9MB/s，HuggingFace 直连超时）。
+- 装包用清华源：-i https://pypi.tuna.tsinghua.edu.cn/simple
+- 如果云电脑没有 GPU，就别硬训：直接给出「用现成 Qwen3-VL-8B GGUF 走 llama.cpp 通道」的完整跑通方案和参数，并把 RESULTS.md 写成可行性结论。

@@ -1,0 +1,1086 @@
+{
+  "version": 1,
+  "title": "主视图 等视图",
+  "category": "机械零件图",
+  "summary": "主视图：主视图展示带孔和尺寸标注的机械零件轮廓；俯视图：俯视图，一个带四个螺孔和中间槽的金属支架；左视图：左视图展示带孔和螺纹的轴类零件轮廓及尺寸标注",
+  "layers": [
+    {
+      "name": "OUTLINE",
+      "color": 7
+    }
+  ],
+  "steps": [
+    {
+      "op": "line",
+      "layer": "OUTLINE",
+      "desc": "左侧垂直轮廓线",
+      "points": [
+        [
+          212.0,
+          212.0
+        ],
+        [
+          212.0,
+          508.8
+        ]
+      ],
+      "end": 90.0,
+      "closed": false,
+      "height": 2.65,
+      "kind": "linear",
+      "id": 1
+    },
+    {
+      "op": "line",
+      "layer": "OUTLINE",
+      "desc": "底部水平轮廓线",
+      "points": [
+        [
+          212.0,
+          508.8
+        ],
+        [
+          318.0,
+          508.8
+        ]
+      ],
+      "end": 90.0,
+      "closed": false,
+      "height": 2.65,
+      "kind": "linear",
+      "id": 2
+    },
+    {
+      "op": "line",
+      "layer": "OUTLINE",
+      "desc": "右侧垂直轮廓线",
+      "points": [
+        [
+          318.0,
+          508.8
+        ],
+        [
+          318.0,
+          212.0
+        ]
+      ],
+      "end": 90.0,
+      "closed": false,
+      "height": 2.65,
+      "kind": "linear",
+      "id": 3
+    },
+    {
+      "op": "line",
+      "layer": "OUTLINE",
+      "desc": "顶部水平轮廓线",
+      "points": [
+        [
+          318.0,
+          212.0
+        ],
+        [
+          212.0,
+          212.0
+        ]
+      ],
+      "end": 90.0,
+      "closed": false,
+      "height": 2.65,
+      "kind": "linear",
+      "id": 4
+    },
+    {
+      "op": "line",
+      "layer": "OUTLINE",
+      "desc": "左上内轮廓线",
+      "points": [
+        [
+          212.0,
+          212.0
+        ],
+        [
+          212.0,
+          318.0
+        ]
+      ],
+      "end": 90.0,
+      "closed": false,
+      "height": 2.65,
+      "kind": "linear",
+      "id": 5
+    },
+    {
+      "op": "line",
+      "layer": "OUTLINE",
+      "desc": "上部内轮廓线",
+      "points": [
+        [
+          212.0,
+          318.0
+        ],
+        [
+          265.0,
+          318.0
+        ]
+      ],
+      "end": 90.0,
+      "closed": false,
+      "height": 2.65,
+      "kind": "linear",
+      "id": 6
+    },
+    {
+      "op": "line",
+      "layer": "OUTLINE",
+      "desc": "右上内轮廓线",
+      "points": [
+        [
+          265.0,
+          318.0
+        ],
+        [
+          265.0,
+          212.0
+        ]
+      ],
+      "end": 90.0,
+      "closed": false,
+      "height": 2.65,
+      "kind": "linear",
+      "id": 7
+    },
+    {
+      "op": "line",
+      "layer": "OUTLINE",
+      "desc": "左上内轮廓线",
+      "points": [
+        [
+          265.0,
+          212.0
+        ],
+        [
+          212.0,
+          212.0
+        ]
+      ],
+      "end": 90.0,
+      "closed": false,
+      "height": 2.65,
+      "kind": "linear",
+      "id": 8
+    },
+    {
+      "op": "circle",
+      "layer": "OUTLINE",
+      "desc": "中心孔",
+      "center": [
+        265.0,
+        265.0
+      ],
+      "radius": 14.84,
+      "end": 90.0,
+      "closed": false,
+      "height": 2.65,
+      "kind": "linear",
+      "id": 9
+    },
+    {
+      "op": "line",
+      "layer": "OUTLINE",
+      "desc": "左下内轮廓线",
+      "points": [
+        [
+          212.0,
+          318.0
+        ],
+        [
+          212.0,
+          371.0
+        ]
+      ],
+      "end": 90.0,
+      "closed": false,
+      "height": 2.65,
+      "kind": "linear",
+      "id": 10
+    },
+    {
+      "op": "line",
+      "layer": "OUTLINE",
+      "desc": "下部内轮廓线",
+      "points": [
+        [
+          212.0,
+          371.0
+        ],
+        [
+          265.0,
+          371.0
+        ]
+      ],
+      "end": 90.0,
+      "closed": false,
+      "height": 2.65,
+      "kind": "linear",
+      "id": 11
+    },
+    {
+      "op": "line",
+      "layer": "OUTLINE",
+      "desc": "右下内轮廓线",
+      "points": [
+        [
+          265.0,
+          371.0
+        ],
+        [
+          265.0,
+          318.0
+        ]
+      ],
+      "end": 90.0,
+      "closed": false,
+      "height": 2.65,
+      "kind": "linear",
+      "id": 12
+    },
+    {
+      "op": "line",
+      "layer": "OUTLINE",
+      "desc": "右下内轮廓线",
+      "points": [
+        [
+          265.0,
+          371.0
+        ],
+        [
+          265.0,
+          424.0
+        ]
+      ],
+      "end": 90.0,
+      "closed": false,
+      "height": 2.65,
+      "kind": "linear",
+      "id": 13
+    },
+    {
+      "op": "line",
+      "layer": "OUTLINE",
+      "desc": "右下内轮廓线",
+      "points": [
+        [
+          265.0,
+          424.0
+        ],
+        [
+          318.0,
+          424.0
+        ]
+      ],
+      "end": 90.0,
+      "closed": false,
+      "height": 2.65,
+      "kind": "linear",
+      "id": 14
+    },
+    {
+      "op": "line",
+      "layer": "OUTLINE",
+      "desc": "右下内轮廓线",
+      "points": [
+        [
+          318.0,
+          424.0
+        ],
+        [
+          318.0,
+          371.0
+        ]
+      ],
+      "end": 90.0,
+      "closed": false,
+      "height": 2.65,
+      "kind": "linear",
+      "id": 15
+    },
+    {
+      "op": "line",
+      "layer": "OUTLINE",
+      "desc": "右下内轮廓线",
+      "points": [
+        [
+          318.0,
+          371.0
+        ],
+        [
+          318.0,
+          318.0
+        ]
+      ],
+      "end": 90.0,
+      "closed": false,
+      "height": 2.65,
+      "kind": "linear",
+      "id": 16
+    },
+    {
+      "op": "line",
+      "layer": "OUTLINE",
+      "desc": "右下内轮廓线",
+      "points": [
+        [
+          318.0,
+          318.0
+        ],
+        [
+          318.0,
+          265.0
+        ]
+      ],
+      "end": 90.0,
+      "closed": false,
+      "height": 2.65,
+      "kind": "linear",
+      "id": 17
+    },
+    {
+      "op": "line",
+      "layer": "OUTLINE",
+      "desc": "右下内轮廓线",
+      "points": [
+        [
+          318.0,
+          265.0
+        ],
+        [
+          318.0,
+          212.0
+        ]
+      ],
+      "end": 90.0,
+      "closed": false,
+      "height": 2.65,
+      "kind": "linear",
+      "id": 18
+    },
+    {
+      "op": "line",
+      "layer": "OUTLINE",
+      "desc": "右下内轮廓线",
+      "points": [
+        [
+          318.0,
+          212.0
+        ],
+        [
+          318.0,
+          159.0
+        ]
+      ],
+      "end": 90.0,
+      "closed": false,
+      "height": 2.65,
+      "kind": "linear",
+      "id": 19
+    },
+    {
+      "op": "line",
+      "layer": "OUTLINE",
+      "desc": "右下内轮廓线",
+      "points": [
+        [
+          318.0,
+          159.0
+        ],
+        [
+          318.0,
+          106.0
+        ]
+      ],
+      "end": 90.0,
+      "closed": false,
+      "height": 2.65,
+      "kind": "linear",
+      "id": 20
+    },
+    {
+      "op": "line",
+      "layer": "OUTLINE",
+      "desc": "右下内轮廓线",
+      "points": [
+        [
+          318.0,
+          106.0
+        ],
+        [
+          318.0,
+          53.0
+        ]
+      ],
+      "end": 90.0,
+      "closed": false,
+      "height": 2.65,
+      "kind": "linear",
+      "id": 21
+    },
+    {
+      "op": "line",
+      "layer": "OUTLINE",
+      "desc": "右下内轮廓线",
+      "points": [
+        [
+          318.0,
+          53.0
+        ],
+        [
+          318.0,
+          0.0
+        ]
+      ],
+      "end": 90.0,
+      "closed": false,
+      "height": 2.65,
+      "kind": "linear",
+      "id": 22
+    },
+    {
+      "op": "line",
+      "layer": "OUTLINE",
+      "desc": "右下内轮廓线",
+      "points": [
+        [
+          318.0,
+          0.0
+        ],
+        [
+          265.0,
+          0.0
+        ]
+      ],
+      "end": 90.0,
+      "closed": false,
+      "height": 2.65,
+      "kind": "linear",
+      "id": 23
+    },
+    {
+      "op": "line",
+      "layer": "OUTLINE",
+      "desc": "右下内轮廓线",
+      "points": [
+        [
+          265.0,
+          0.0
+        ],
+        [
+          212.0,
+          0.0
+        ]
+      ],
+      "end": 90.0,
+      "closed": false,
+      "height": 2.65,
+      "kind": "linear",
+      "id": 24
+    },
+    {
+      "op": "line",
+      "layer": "OUTLINE",
+      "desc": "右下内轮廓线",
+      "points": [
+        [
+          212.0,
+          0.0
+        ],
+        [
+          212.0,
+          53.0
+        ]
+      ],
+      "end": 90.0,
+      "closed": false,
+      "height": 2.65,
+      "kind": "linear",
+      "id": 25
+    },
+    {
+      "op": "line",
+      "layer": "OUTLINE",
+      "desc": "右下内轮廓线",
+      "points": [
+        [
+          212.0,
+          53.0
+        ],
+        [
+          212.0,
+          106.0
+        ]
+      ],
+      "end": 90.0,
+      "closed": false,
+      "height": 2.65,
+      "kind": "linear",
+      "id": 26
+    },
+    {
+      "op": "line",
+      "layer": "OUTLINE",
+      "desc": "右下内轮廓线",
+      "points": [
+        [
+          212.0,
+          106.0
+        ],
+        [
+          212.0,
+          159.0
+        ]
+      ],
+      "end": 90.0,
+      "closed": false,
+      "height": 2.65,
+      "kind": "linear",
+      "id": 27
+    },
+    {
+      "op": "line",
+      "layer": "OUTLINE",
+      "desc": "右下内轮廓线",
+      "points": [
+        [
+          212.0,
+          159.0
+        ],
+        [
+          212.0,
+          212.0
+        ]
+      ],
+      "end": 90.0,
+      "closed": false,
+      "height": 2.65,
+      "kind": "linear",
+      "id": 28
+    },
+    {
+      "op": "line",
+      "layer": "OUTLINE",
+      "desc": "右下内轮廓线",
+      "points": [
+        [
+          212.0,
+          212.0
+        ],
+        [
+          212.0,
+          265.0
+        ]
+      ],
+      "end": 90.0,
+      "closed": false,
+      "height": 2.65,
+      "kind": "linear",
+      "id": 29
+    },
+    {
+      "op": "line",
+      "layer": "OUTLINE",
+      "desc": "右下内轮廓线",
+      "points": [
+        [
+          212.0,
+          265.0
+        ],
+        [
+          212.0,
+          318.0
+        ]
+      ],
+      "end": 90.0,
+      "closed": false,
+      "height": 2.65,
+      "kind": "linear",
+      "id": 30
+    },
+    {
+      "op": "line",
+      "layer": "OUTLINE",
+      "desc": "右下内轮廓线",
+      "points": [
+        [
+          212.0,
+          371.0
+        ],
+        [
+          212.0,
+          424.0
+        ]
+      ],
+      "end": 90.0,
+      "closed": false,
+      "height": 2.65,
+      "kind": "linear",
+      "id": 31
+    },
+    {
+      "op": "line",
+      "layer": "OUTLINE",
+      "desc": "右下内轮廓线",
+      "points": [
+        [
+          212.0,
+          424.0
+        ],
+        [
+          212.0,
+          477.0
+        ]
+      ],
+      "end": 90.0,
+      "closed": false,
+      "height": 2.65,
+      "kind": "linear",
+      "id": 32
+    },
+    {
+      "op": "line",
+      "layer": "OUTLINE",
+      "desc": "右下内轮廓线",
+      "points": [
+        [
+          212.0,
+          477.0
+        ],
+        [
+          212.0,
+          508.8
+        ]
+      ],
+      "end": 90.0,
+      "closed": false,
+      "height": 2.65,
+      "kind": "linear",
+      "id": 33
+    },
+    {
+      "op": "line",
+      "layer": "OUTLINE",
+      "desc": "右下内轮廓线",
+      "points": [
+        [
+          318.0,
+          508.8
+        ],
+        [
+          318.0,
+          424.0
+        ]
+      ],
+      "end": 90.0,
+      "closed": false,
+      "height": 2.65,
+      "kind": "linear",
+      "id": 34
+    },
+    {
+      "op": "line",
+      "layer": "OUTLINE",
+      "desc": "左侧垂直边",
+      "points": [
+        [
+          212.0,
+          682.0
+        ],
+        [
+          212.0,
+          788.0
+        ]
+      ],
+      "end": 90.0,
+      "closed": false,
+      "height": 2.65,
+      "kind": "linear",
+      "id": 35
+    },
+    {
+      "op": "line",
+      "layer": "OUTLINE",
+      "desc": "底部水平边",
+      "points": [
+        [
+          212.0,
+          788.0
+        ],
+        [
+          318.0,
+          788.0
+        ]
+      ],
+      "end": 90.0,
+      "closed": false,
+      "height": 2.65,
+      "kind": "linear",
+      "id": 36
+    },
+    {
+      "op": "line",
+      "layer": "OUTLINE",
+      "desc": "右侧垂直边",
+      "points": [
+        [
+          318.0,
+          788.0
+        ],
+        [
+          318.0,
+          682.0
+        ]
+      ],
+      "end": 90.0,
+      "closed": false,
+      "height": 2.65,
+      "kind": "linear",
+      "id": 37
+    },
+    {
+      "op": "line",
+      "layer": "OUTLINE",
+      "desc": "顶部水平边",
+      "points": [
+        [
+          318.0,
+          682.0
+        ],
+        [
+          212.0,
+          682.0
+        ]
+      ],
+      "end": 90.0,
+      "closed": false,
+      "height": 2.65,
+      "kind": "linear",
+      "id": 38
+    },
+    {
+      "op": "line",
+      "layer": "OUTLINE",
+      "desc": "左上垂直边",
+      "points": [
+        [
+          212.0,
+          682.0
+        ],
+        [
+          212.0,
+          629.0
+        ]
+      ],
+      "end": 90.0,
+      "closed": false,
+      "height": 2.65,
+      "kind": "linear",
+      "id": 39
+    },
+    {
+      "op": "line",
+      "layer": "OUTLINE",
+      "desc": "上部水平边",
+      "points": [
+        [
+          212.0,
+          629.0
+        ],
+        [
+          318.0,
+          629.0
+        ]
+      ],
+      "end": 90.0,
+      "closed": false,
+      "height": 2.65,
+      "kind": "linear",
+      "id": 40
+    },
+    {
+      "op": "line",
+      "layer": "OUTLINE",
+      "desc": "右上垂直边",
+      "points": [
+        [
+          318.0,
+          629.0
+        ],
+        [
+          318.0,
+          682.0
+        ]
+      ],
+      "end": 90.0,
+      "closed": false,
+      "height": 2.65,
+      "kind": "linear",
+      "id": 41
+    },
+    {
+      "op": "line",
+      "layer": "OUTLINE",
+      "desc": "左下垂直边",
+      "points": [
+        [
+          212.0,
+          788.0
+        ],
+        [
+          212.0,
+          841.0
+        ]
+      ],
+      "end": 90.0,
+      "closed": false,
+      "height": 2.65,
+      "kind": "linear",
+      "id": 42
+    },
+    {
+      "op": "line",
+      "layer": "OUTLINE",
+      "desc": "下部水平边",
+      "points": [
+        [
+          212.0,
+          841.0
+        ],
+        [
+          318.0,
+          841.0
+        ]
+      ],
+      "end": 90.0,
+      "closed": false,
+      "height": 2.65,
+      "kind": "linear",
+      "id": 43
+    },
+    {
+      "op": "line",
+      "layer": "OUTLINE",
+      "desc": "右下垂直边",
+      "points": [
+        [
+          318.0,
+          841.0
+        ],
+        [
+          318.0,
+          788.0
+        ]
+      ],
+      "end": 90.0,
+      "closed": false,
+      "height": 2.65,
+      "kind": "linear",
+      "id": 44
+    },
+    {
+      "op": "circle",
+      "layer": "OUTLINE",
+      "desc": "左上孔",
+      "center": [
+        212.0,
+        629.0
+      ],
+      "radius": 6.36,
+      "end": 90.0,
+      "closed": false,
+      "height": 2.65,
+      "kind": "linear",
+      "id": 45
+    },
+    {
+      "op": "circle",
+      "layer": "OUTLINE",
+      "desc": "右上孔",
+      "center": [
+        318.0,
+        629.0
+      ],
+      "radius": 6.36,
+      "end": 90.0,
+      "closed": false,
+      "height": 2.65,
+      "kind": "linear",
+      "id": 46
+    },
+    {
+      "op": "circle",
+      "layer": "OUTLINE",
+      "desc": "左下孔",
+      "center": [
+        212.0,
+        841.0
+      ],
+      "radius": 6.36,
+      "end": 90.0,
+      "closed": false,
+      "height": 2.65,
+      "kind": "linear",
+      "id": 47
+    },
+    {
+      "op": "circle",
+      "layer": "OUTLINE",
+      "desc": "右下孔",
+      "center": [
+        318.0,
+        841.0
+      ],
+      "radius": 6.36,
+      "end": 90.0,
+      "closed": false,
+      "height": 2.65,
+      "kind": "linear",
+      "id": 48
+    },
+    {
+      "op": "line",
+      "layer": "OUTLINE",
+      "desc": "左侧垂直线",
+      "points": [
+        [
+          491.2,
+          21.2
+        ],
+        [
+          491.2,
+          508.8
+        ]
+      ],
+      "end": 90.0,
+      "closed": false,
+      "height": 2.65,
+      "kind": "linear",
+      "id": 49
+    },
+    {
+      "op": "line",
+      "layer": "OUTLINE",
+      "desc": "右侧垂直线",
+      "points": [
+        [
+          978.8,
+          21.2
+        ],
+        [
+          978.8,
+          508.8
+        ]
+      ],
+      "end": 90.0,
+      "closed": false,
+      "height": 2.65,
+      "kind": "linear",
+      "id": 50
+    },
+    {
+      "op": "line",
+      "layer": "OUTLINE",
+      "desc": "底部水平线",
+      "points": [
+        [
+          491.2,
+          508.8
+        ],
+        [
+          978.8,
+          508.8
+        ]
+      ],
+      "end": 90.0,
+      "closed": false,
+      "height": 2.65,
+      "kind": "linear",
+      "id": 51
+    },
+    {
+      "op": "line",
+      "layer": "OUTLINE",
+      "desc": "左侧垂直线段",
+      "points": [
+        [
+          491.2,
+          21.2
+        ],
+        [
+          491.2,
+          212.0
+        ]
+      ],
+      "end": 90.0,
+      "closed": false,
+      "height": 2.65,
+      "kind": "linear",
+      "id": 52
+    },
+    {
+      "op": "line",
+      "layer": "OUTLINE",
+      "desc": "顶部水平线段",
+      "points": [
+        [
+          491.2,
+          212.0
+        ],
+        [
+          978.8,
+          212.0
+        ]
+      ],
+      "end": 90.0,
+      "closed": false,
+      "height": 2.65,
+      "kind": "linear",
+      "id": 53
+    },
+    {
+      "op": "line",
+      "layer": "OUTLINE",
+      "desc": "左侧垂直线段",
+      "points": [
+        [
+          491.2,
+          212.0
+        ],
+        [
+          491.2,
+          508.8
+        ]
+      ],
+      "end": 90.0,
+      "closed": false,
+      "height": 2.65,
+      "kind": "linear",
+      "id": 54
+    }
+  ],
+  "notes": [],
+  "meta": {
+    "split": true,
+    "views": [
+      "主视图",
+      "俯视图",
+      "左视图"
+    ],
+    "image": "D:\\写个桂\\img2acd\\samples\\支座-原图.png",
+    "image_size": [
+      3509,
+      2480
+    ],
+    "model": "Qwen3VL-8B-Instruct-Q4_K_M.gguf",
+    "created": "2026-11-27 10:53:42",
+    "elapsed_s": 316.1
+  }
+}

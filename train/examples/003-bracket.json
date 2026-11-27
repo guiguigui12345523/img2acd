@@ -1,0 +1,184 @@
+{
+  "version": 1,
+  "title": "支架",
+  "category": "机械零件图",
+  "summary": "",
+  "layers": [
+    {
+      "name": "CENTER",
+      "color": 1
+    },
+    {
+      "name": "OUTLINE",
+      "color": 5
+    },
+    {
+      "name": "DIM",
+      "color": 2
+    },
+    {
+      "name": "TEXT",
+      "color": 3
+    }
+  ],
+  "steps": [
+    {
+      "op": "line",
+      "layer": "CENTER",
+      "points": [
+        [
+          499.99999999999994,
+          437.1782955738064
+        ],
+        [
+          499.99999999999994,
+          820.0
+        ]
+      ],
+      "end": 90.0,
+      "closed": false,
+      "height": 5.0,
+      "kind": "linear",
+      "id": 1
+    },
+    {
+      "op": "line",
+      "layer": "CENTER",
+      "points": [
+        [
+          282.7289503052783,
+          774.0
+        ],
+        [
+          717.2710496947216,
+          774.0
+        ]
+      ],
+      "end": 90.0,
+      "closed": false,
+      "height": 5.0,
+      "kind": "linear",
+      "id": 2
+    },
+    {
+      "op": "polyline",
+      "layer": "OUTLINE",
+      "points": [
+        [
+          322.7289503052783,
+          780.0
+        ],
+        [
+          322.7289503052783,
+          597.5506887208021
+        ],
+        [
+          677.2710496947216,
+          597.5506887208021
+        ],
+        [
+          677.2710496947216,
+          780.0
+        ]
+      ],
+      "end": 90.0,
+      "closed": true,
+      "height": 5.0,
+      "kind": "linear",
+      "id": 3
+    },
+    {
+      "op": "arc",
+      "layer": "OUTLINE",
+      "center": [
+        499.99999999999994,
+        597.5506887208021
+      ],
+      "radius": 120.37239314699573,
+      "end": 180,
+      "closed": false,
+      "height": 5.0,
+      "kind": "linear",
+      "id": 4
+    },
+    {
+      "op": "circle",
+      "layer": "OUTLINE",
+      "center": [
+        499.99999999999994,
+        597.5506887208021
+      ],
+      "radius": 66.20481623084765,
+      "end": 90.0,
+      "closed": false,
+      "height": 5.0,
+      "kind": "linear",
+      "id": 5
+    },
+    {
+      "op": "line",
+      "layer": "CENTER",
+      "points": [
+        [
+          322.7289503052783,
+          774.0
+        ],
+        [
+          677.2710496947216,
+          774.0
+        ]
+      ],
+      "end": 90.0,
+      "closed": false,
+      "height": 5.0,
+      "kind": "linear",
+      "id": 6
+    },
+    {
+      "op": "dim",
+      "layer": "DIM",
+      "end": 90.0,
+      "closed": false,
+      "at": [
+        499.99999999999994,
+        835.0
+      ],
+      "height": 5.0,
+      "p1": [
+        322.7289503052783,
+        780.0
+      ],
+      "p2": [
+        677.2710496947216,
+        780.0
+      ],
+      "kind": "linear",
+      "id": 7
+    },
+    {
+      "op": "text",
+      "layer": "TEXT",
+      "end": 90.0,
+      "closed": false,
+      "text": "支架",
+      "at": [
+        322.7289503052783,
+        880.0
+      ],
+      "height": 26,
+      "kind": "linear",
+      "id": 8
+    }
+  ],
+  "notes": [],
+  "meta": {
+    "render": {
+      "w": 1330,
+      "h": 900,
+      "dx": 70,
+      "dy": 70,
+      "k": 0.7
+    },
+    "family": "bracket"
+  }
+}
