@@ -90,6 +90,85 @@ def health(url: str, timeout: float = 2.0) -> bool:
         return False
 
 
+# ---------------------------------------------------------------- 显存闸门
+#
+# 8 GB 卡只有一个坑位：SD / AnimateDiff 出图能吃到 7.5 GB。这条链若在出图途中
+# 被拉起，两边互挤到 1/20 速度（实测每步 4 s → 92 s），而且**一声不吭**。
+# 所以拉起前先看一眼显存：不够就拦住，并告诉人「谁占着、去哪儿腾、怎么硬来」。
+# 这是为了体验——宁可给一句能照做的话，也不要让人对着慢 20 倍的进度条猜。
+
+FORCE_ENVS = ("IMG2CAD_VLM_FORCE", "IMG2ACD_VLM_FORCE")
+MIN_FREE_ENVS = ("IMG2CAD_VLM_MIN_FREE_MB", "IMG2ACD_VLM_MIN_FREE_MB")
+
+
+class VramError(RuntimeError):
+    """显存不够，拒绝拉起视觉模型。继承 RuntimeError，老调用点无需改动。"""
+
+
+def _env_flag(names: Tuple[str, ...]) -> bool:
+    for n in names:
+        if os.environ.get(n, "").strip().lower() in ("1", "true", "yes", "on"):
+            return True
+    return False
+
+
+def _env_int(names: Tuple[str, ...]) -> Optional[int]:
+    for n in names:
+        raw = os.environ.get(n, "").strip()
+        if not raw:
+            continue
+        try:
+            return int(raw)
+        except ValueError:
+            continue
+    return None
+
+
+def gpu_memory() -> Optional[Tuple[int, int, List[Tuple[int, str, int]]]]:
+    """读 nvidia-smi：返回 (已用 MB, 总 MB, [(pid, 进程名, 占用 MB)...])。
+
+    没有 nvidia-smi、或输出读不懂，就返回 None —— 探测失败时放行，
+    不因为环境缺件把正常流程挡死。
+    """
+    flags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+    try:
+        out = subprocess.run(
+            ["nvidia-smi", "--query-gpu=memory.used,memory.total",
+             "--format=csv,noheader,nounits"],
+            capture_output=True, text=True, timeout=6, creationflags=flags,
+        )
+        first = (out.stdout or "").strip().splitlines()[0]
+        used_s, total_s = [x.strip() for x in first.split(",")[:2]]
+        used, total = int(float(used_s)), int(float(total_s))
+    except Exception:
+        return None
+
+    apps: List[Tuple[int, str, int]] = []
+    try:
+        out = subprocess.run(
+            ["nvidia-smi", "--query-compute-apps=pid,process_name,used_memory",
+             "--format=csv,noheader,nounits"],
+            capture_output=True, text=True, timeout=6, creationflags=flags,
+        )
+        for line in (out.stdout or "").strip().splitlines():
+            parts = [x.strip() for x in line.split(",")]
+            if len(parts) < 3:
+                continue
+            try:
+                pid = int(parts[0])
+            except ValueError:
+                continue
+            try:
+                mb = int(float(parts[2]))
+            except ValueError:
+                mb = 0  # 共享显存口径下 nvidia-smi 会报 [N/A]
+            apps.append((pid, os.path.basename(parts[1]) or parts[1], mb))
+        apps.sort(key=lambda a: a[2], reverse=True)
+    except Exception:
+        pass
+    return used, total, apps
+
+
 class Server:
     """llama-server 进程管理：按需拉起、健康检查、退出时收尸。"""
 
@@ -107,6 +186,54 @@ class Server:
     def running(self) -> bool:
         return health(self.url)
 
+    def need_mb(self) -> int:
+        """拉起这个视觉模型大约要占多少显存（模型 + mmproj + KV/上下文余量）。"""
+        env = _env_int(MIN_FREE_ENVS)
+        if env:
+            return env
+        try:
+            size = int((os.path.getsize(self.cfg.model) + os.path.getsize(self.cfg.mmproj))
+                       / (1024 * 1024))
+        except OSError:
+            size = 0
+        return max(1024, int(size * 1.12) + 512)
+
+    def check_vram(self) -> bool:
+        """拉起前看一眼显存。三档：够 → 放行；紧张 → 放行但提示；不够 → 拦下。
+
+        硬闸设在需要量的 85%，留出「别人占几百 MB」的余地；
+        85%~100% 只提示——那时候可能只是慢一点，不一定跑不动。
+        """
+        need = self.need_mb()
+        gpu = gpu_memory()
+        if gpu is None:
+            self.log("显存检查跳过（没有 nvidia-smi），直接拉起")
+            return True
+        used, total, apps = gpu
+        free = total - used
+        if free >= need:
+            self.log(f"显存检查通过：剩 {free} MB / 需要 {need} MB")
+            return True
+
+        who = "、".join(f"{n}(PID {p}, {m if m else '?'} MB)" for p, n, m in apps) or "没有可见的占用进程"
+        hard = int(need * 0.85)
+        if free >= hard:
+            self.log(f"⚠ 显存偏紧：剩 {free} MB，建议 {need} MB。可能变慢；占用者：{who}")
+            return True
+
+        msg = (
+            "显存不够，先不拉起视觉模型。\n"
+            f"需要约 {need} MB，现在只剩 {free} MB（已用 {used}/{total} MB）。\n"
+            f"占用者：{who}\n"
+            "怎么办：① 等出图/视频跑完再识别（它自己会变快）；"
+            "② 跑 D:\\写个桂\\_tools\\释放显存.ps1 -Kill；"
+            "③ 确实要硬来，设环境变量 IMG2CAD_VLM_FORCE=1。"
+        )
+        if not _env_flag(FORCE_ENVS):
+            raise VramError(msg)
+        self.log("⚠ 强制模式（IMG2CAD_VLM_FORCE=1），硬拉：" + msg.replace("\n", " "))
+        return True
+
     def start(self, wait: float = 240.0) -> bool:
         if self.running():
             self.log(f"复用已运行的模型服务 {self.url}")
@@ -116,6 +243,7 @@ class Server:
             raise RuntimeError("没找到 llama-server.exe（LM Studio 或自带 llama.cpp 均可）")
         if not (self.cfg.model and self.cfg.mmproj):
             raise RuntimeError("没有可用的视觉模型（需要 *.gguf + mmproj*.gguf）")
+        self.check_vram()
 
         env = os.environ.copy()
         env["PATH"] = ";".join(be.extra_paths + [env.get("PATH", "")])
