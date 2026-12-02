@@ -1,10 +1,12 @@
-﻿# 图片 → AutoCAD 操作步骤 → 自动出图（img2acd）
+# 图片 → AutoCAD 操作步骤 → 自动出图（img2acd）
 
 把一张图纸图片，变成**一份能照着做的 AutoCAD 操作步骤清单**，再变成**真的 DWG / DWT 文件**。
 
 - 看图的是本机的视觉大模型（Qwen3-VL-8B 或 Gemma-4-12B，GGUF 跑在 llama.cpp 上，不上传任何图）；
 - 出图的是本机的 **AutoCAD 内核**（accoreconsole）或**AutoCAD 本体**（`acad.exe /b` 脚本）；
 - 中间产物是一份可读可改的 JSON 步骤计划 + `.scr` 脚本，你随时能接手改。
+
+> **要改代码 / 接手这个仓库？先读 [AGENTS.md](./AGENTS.md)** —— 5 分钟内定位到具体文件与行号：实测基线（62 个单测）、代码锚点、七个已绕过的坑、改动守则。本 README 只在**装环境**和**查参数**时读。
 
 ![界面](docs/gui.png)
 
@@ -204,6 +206,7 @@ python -m img2acd.cli doctor
 
 ```
 img2acd/
+├─ AGENTS.md             接手须知：代码地图（带行号）+ 实测基线 + 七个坑 + 改动守则
 ├─ 启动.bat              一键启动（找 Python / 装依赖 / 自检 / 开界面）
 ├─ run_app.py            界面入口
 ├─ requirements.txt      Pillow + numpy（pywin32 仅 COM 通道需要）
